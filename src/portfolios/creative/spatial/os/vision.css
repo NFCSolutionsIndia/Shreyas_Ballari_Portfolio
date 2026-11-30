@@ -12,6 +12,22 @@
 .sp-ui .os-stage.is-finance {
   inset: 96px 10% 108px 10%;
 }
+/* Extra-wide screens (ultrawide monitors, wide projectors): the windows keep the shape they
+   have on a laptop instead of stretching sideways, and stay centred in the room. Never
+   narrower than on a 1536px-wide laptop (those widths scale with the interface too). */
+@media (min-width: 1101px) {
+  .sp-ui .os-stage {
+    max-width: max(1137px, calc((100vh - 212px) * 2.4));
+    margin-inline: auto;
+  }
+  .sp-ui .os-stage.is-home {
+    max-width: max(1260px, calc((100vh - 196px) * 2.55));
+  }
+  .sp-ui .os-stage.is-oncure,
+  .sp-ui .os-stage.is-finance {
+    max-width: max(1229px, calc((100vh - 204px) * 2.55));
+  }
+}
 .os-board {
   gap: 12px;
 }

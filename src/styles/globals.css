@@ -7,6 +7,12 @@
 
 @layer base {
   html {
+    /* Big screens and projectors: the whole interface is sized in rem (px are converted when
+       the CSS is built), so it grows with this. Tuned on a 1536 x 695 laptop view (16px):
+       larger screens scale until they fit the same way, by whichever of width or height runs
+       out first (so nothing is cut off or stretched), up to 3x. Smaller screens keep the
+       visitor's normal size (100%), as before. */
+    font-size: max(100%, min(1.0417vw, 2.3022vh, 48px));
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);

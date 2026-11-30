@@ -4,6 +4,7 @@ import { ArrowUp, ArrowUpRight } from '@phosphor-icons/react';
 import { achievements } from '@/content/portfolio';
 import { PHOTOS } from '@/content/photos';
 import { SmoothScrollContext } from '@/app/providers/SmoothScroll';
+import { uiScale } from '@/lib/uiScale';
 import './honors.css';
 
 /**
@@ -141,9 +142,22 @@ export function Honors() {
       const fade = reduced ? smooth(STRIP_END + 0.02, 0.95, p) : e;
       const mobile = vw < 700;
       const short = vh < 620; // phones held sideways: no header, cards higher up
-      const H0 = Math.min(vh * (short ? 0.4 : mobile ? 0.5 : 0.44), (vw * (mobile ? 0.66 : vw < 1100 ? 0.46 : 0.34)) / 0.75, 600);
+      const ui = uiScale();
+      let H0 = Math.min(vh * (short ? 0.4 : mobile ? 0.5 : 0.44), (vw * (mobile ? 0.66 : vw < 1100 ? 0.46 : 0.34)) / 0.75, 600 * ui);
       const gap = Math.max(12, vw * 0.018);
-      const centerY = vh * (short ? 0.36 : mobile ? 0.45 : 0.42);
+      let centerY = vh * (short ? 0.36 : mobile ? 0.45 : 0.42);
+      // Wide, short screens: the caption under the cards must stay clear of the big 01 / 08
+      // counter, so the cards shrink a little (keeping their top edge) when room runs out.
+      const cap = captionRef.current;
+      const count = cap?.parentElement?.querySelector<HTMLElement>('.hn-count');
+      if (cap && count && count.offsetParent) {
+        const room = count.offsetTop - 16 * ui - cap.offsetHeight - 20 - (centerY + H0 / 2);
+        if (room < 0) {
+          const top = centerY - H0 / 2;
+          H0 = Math.max(H0 * 0.6, H0 + room);
+          centerY = top + H0 / 2;
+        }
+      }
 
       let acc = 0;
       for (let i = 0; i < N; i++) {

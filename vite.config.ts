@@ -3,11 +3,14 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
+import { pxToRem } from './scripts/px-to-rem';
 
 export default defineConfig({
   // GitHub Pages serves the site under /<repo>/; set BASE_PATH there. Local dev stays at /.
   base: process.env.BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
+  // Sizes in our CSS become rem so the interface scales up on big screens (see the script).
+  css: { postcss: { plugins: [pxToRem()] } },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

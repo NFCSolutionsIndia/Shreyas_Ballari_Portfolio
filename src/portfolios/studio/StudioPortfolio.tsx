@@ -8,6 +8,7 @@ import { SmoothScrollContext } from '@/app/providers/SmoothScroll';
 import { achievements, languages, profile } from '@/content/portfolio';
 import { StudioSections } from './Sections';
 import { DetailSheet, type DetailId } from '@/features/details/Details';
+import { uiScale } from '@/lib/uiScale';
 import './studio.css';
 
 /**
@@ -259,7 +260,11 @@ export function StudioPortfolio() {
       const phone = vw < 760 || (vh > vw && vw < 1100);
       // On phones it folds top to bottom like the reference: closed it is a near-square cover,
       // open a tall phone; on larger screens it opens side to side into a wide tablet.
-      const W = phone ? Math.min(vw * 0.84, vw < 760 ? 330 : 500) : Math.min(860, vw * 0.58, (vh - 200) / 0.68);
+      // Big screens and projectors: the fixed sizes grow with the interface (uiScale).
+      const s = uiScale();
+      const W = phone
+        ? Math.min(vw * 0.84, (vw < 760 ? 330 : 500) * s)
+        : Math.min(860 * s, vw * 0.58, (vh - 200 * s) / 0.68);
       const H = phone ? Math.min(vh * 0.68, W * 1.95) : W * 0.68;
       setSize({ W: Math.round(W), H: Math.round(H), phone });
     };
@@ -276,7 +281,7 @@ export function StudioPortfolio() {
       const l = nameL.current;
       const r = nameR.current;
       if (!st || !l || !r || size.phone) return;
-      const room = window.innerWidth / 2 - size.W / 2 - 18 - 28;
+      const room = window.innerWidth / 2 - size.W / 2 - (18 + 28) * uiScale();
       const widest = Math.max(l.offsetWidth, r.offsetWidth, 1);
       st.style.setProperty('--nk', Math.max(0.2, Math.min(1, room / widest)).toFixed(3));
     };
